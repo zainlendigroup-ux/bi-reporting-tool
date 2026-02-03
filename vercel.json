@@ -1,0 +1,9 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/refresh-datasets",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}
+
