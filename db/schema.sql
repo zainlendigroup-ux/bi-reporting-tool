@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS data_sources (
     name TEXT NOT NULL,
     config JSONB NOT NULL, -- Encrypted credentials or OAuth tokens
     is_active BOOLEAN DEFAULT true,
-    created_at TIMESTAMPTZ DEFAULT NOW()
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 -- 4. Metadata Snapshots (Caching SFDC Object Schema)
@@ -75,8 +76,24 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- 7. Dashboards (Phase 3 — Interactivity & Dashboards)
+CREATE TABLE IF NOT EXISTS dashboards (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    tenant_id UUID REFERENCES tenants(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    description TEXT,
+    layout JSONB NOT NULL DEFAULT '[]'::jsonb,           -- Grid positions [{widgetId, x, y, w, h}]
+    widgets JSONB NOT NULL DEFAULT '[]'::jsonb,          -- Widget configs [{id, reportId, viewType, overrides}]
+    global_filters JSONB DEFAULT '[]'::jsonb,            -- Dashboard-level filters
+    is_published BOOLEAN DEFAULT false,
+    created_by UUID REFERENCES users(id),
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- Indexes for Performance & Multitenancy
 CREATE INDEX IF NOT EXISTS idx_users_tenant ON users(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_reports_tenant ON reports(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_dashboards_tenant ON dashboards(tenant_id);
 CREATE INDEX IF NOT EXISTS idx_audit_tenant_date ON audit_logs(tenant_id, created_at DESC);
 

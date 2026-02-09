@@ -8,14 +8,18 @@ import {
   BarChart3, 
   Users,
   ShieldCheck,
-  LogOut
+  LogOut,
+  Network,
+  Columns,
 } from 'lucide-react';
 
 export default function Sidebar() {
   const menuItems = [
-    { icon: LayoutDashboard, label: 'Dashboard', href: '/' },
-    { icon: Database, label: 'Data Sources', href: '/data-sources' },
+    { icon: LayoutDashboard, label: 'Home', href: '/' },
+    { icon: Columns, label: 'Dashboards', href: '/dashboards' },
     { icon: FileText, label: 'Reports', href: '/reports' },
+    { icon: Network, label: 'Report Types', href: '/report-types' },
+    { icon: Database, label: 'Data Sources', href: '/data-sources' },
     { icon: BarChart3, label: 'Analytics', href: '/analytics' },
   ];
 
